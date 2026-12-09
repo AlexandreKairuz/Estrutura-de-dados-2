@@ -84,10 +84,6 @@ class arvoreAVL(object):
           return 0
         return self.getAltura(raiz.esquerda) - self.getAltura(raiz.direita)
 
-
-
-    #insira o restante do código aqui
-    #raiz aqui é apenas o identificador da variável
     def excluirElemento(self, raiz, chave):
         if not raiz:
             return raiz
@@ -98,8 +94,8 @@ class arvoreAVL(object):
           raiz.direita = self.excluirElemento(raiz.direita, chave)
         else: #chave == raiz.chave
           if raiz.esquerda is None:
-            temp = raiz.direita #ponteiro auxiliar armazena temporariamente a referência do nodo filho a direita do nodo a ser retirado
-            raiz = None #o nodo a ser retirado aponta para None desconectando o de seu filho
+            temp = raiz.direita 
+            raiz = None 
             return temp
           elif raiz.direita is None:
             temp = raiz.esquerda
@@ -128,18 +124,10 @@ class arvoreAVL(object):
             return self.rotacaoEsquerda(raiz)
         return raiz
 
-
-
-
-
-    #insira o restante do código aqui
     def getValorMinimo(self, raiz):
       if raiz is None or raiz.esquerda is None:
           return raiz
       return self.getValorMinimo(raiz.esquerda)
-
-
-
 
     def printArvore(self, printer, indent, ultimo, verificaRaiz=False):
         if printer != None:
